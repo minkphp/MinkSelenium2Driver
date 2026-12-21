@@ -22,6 +22,9 @@
         <!-- where driver will connect to -->
         <env name="DRIVER_URL" value="http://localhost:4444/wd/hub" />
 
+        <!-- desired capabilities (JSON object) given to the driver, e.g. to use another Chromium-based browser -->
+        <!--<env name="DRIVER_CAPABILITIES" value='{"goog:chromeOptions":{"binary":"/path/to/browser"}}' />-->
+
         <!-- where DocumentRoot of 'Test Machine' is mounted to on 'Driver Machine' (only if these are 2 different machines) -->
         <!--<env name="DRIVER_MACHINE_BASE_PATH" value="" />-->
         <!--<env name="TEST_MACHINE_BASE_PATH" value="" />-->
