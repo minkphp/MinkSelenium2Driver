@@ -37,7 +37,23 @@ class Selenium2Config extends AbstractConfig
         $browser = $this->getBrowserName();
         $seleniumHost = $this->getEnvVar('DRIVER_URL') ?? 'http://localhost:4444/wd/hub';
 
-        return new Selenium2Driver($browser, null, $seleniumHost);
+        return new Selenium2Driver($browser, $this->getDesiredCapabilities(), $seleniumHost);
+    }
+
+    /**
+     * @return array<string, mixed>
+     */
+    private function getDesiredCapabilities(): array
+    {
+        // Invalid JSON decodes to null, which fails the check below.
+        $capabilities = json_decode($this->getEnvVar('DRIVER_CAPABILITIES') ?? '{}', true);
+
+        if (!is_array($capabilities) || array_filter(array_keys($capabilities), 'is_int') !== []) {
+            throw new \RuntimeException('DRIVER_CAPABILITIES must be a JSON object with capability names as keys.');
+        }
+
+        /** @var array<string, mixed> $capabilities */
+        return $capabilities;
     }
 
     public function getBrowserName(): string
